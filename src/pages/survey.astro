@@ -1,0 +1,86 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import SurveyJS from '~/components/widgets/SurveyJS.astro';
+
+const surveyJson = {
+  title: '用户反馈调查',
+  description: '感谢您抽出宝贵时间填写这份调查问卷',
+  pages: [
+    {
+      name: 'page1',
+      elements: [
+        {
+          type: 'text',
+          name: 'name',
+          title: '您的姓名',
+          isRequired: true,
+        },
+        {
+          type: 'text',
+          name: 'email',
+          title: '电子邮箱',
+          isRequired: true,
+          inputType: 'email',
+        },
+      ],
+    },
+    {
+      name: 'page2',
+      elements: [
+        {
+          type: 'radiogroup',
+          name: 'satisfaction',
+          title: '您对本产品的满意度如何?',
+          isRequired: true,
+          choices: [
+            { value: 5, text: '非常满意' },
+            { value: 4, text: '满意' },
+            { value: 3, text: '一般' },
+            { value: 2, text: '不满意' },
+            { value: 1, text: '非常不满意' },
+          ],
+        },
+        {
+          type: 'rating',
+          name: 'recommend',
+          title: '您有多大可能向朋友推荐我们的产品?',
+          rateMax: 10,
+        },
+      ],
+    },
+    {
+      name: 'page3',
+      elements: [
+        {
+          type: 'comment',
+          name: 'comments',
+          title: '您有什么其他建议或反馈?',
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Layout metadata={{ title: 'SurveyJS 示例' }}>
+  <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
+    <div class="mb-8 text-center">
+      <h1 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white">SurveyJS 示例</h1>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+        这是一个集成 SurveyJS 的问卷调查组件示例
+      </p>
+    </div>
+
+    <div class="rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800">
+      <SurveyJS id="feedback" json={surveyJson} css="width: 100%; min-height: 400px;" />
+    </div>
+
+    <div class="mt-8 rounded-lg bg-blue-50 p-4 text-sm text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+      <p class="font-medium">使用说明:</p>
+      <ul class="mt-2 list-inside list-disc space-y-1">
+        <li>修改 <code class="rounded bg-blue-100 px-1 py-0.5 dark:bg-blue-800/50">src/pages/survey.astro</code> 中的 <code class="rounded bg-blue-100 px-1 py-0.5 dark:bg-blue-800/50">surveyJson</code> 来自定义问卷内容</li>
+        <li>参考 <a href="https://surveyjs.io/Examples/Library" class="underline" target="_blank" rel="noopener">SurveyJS 官方示例</a> 了解更多问卷类型</li>
+      </ul>
+    </div>
+  </section>
+</Layout>

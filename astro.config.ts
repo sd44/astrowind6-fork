@@ -23,6 +23,9 @@ const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroInteg
 
 export default defineConfig({
   output: 'static',
+  // site: "https://www.example.com",
+  // base: "/docs",
+  // trailingSlash: "always",
   fonts: [
     {
       provider: fontProviders.fontsource(),
@@ -30,6 +33,12 @@ export default defineConfig({
       cssVariable: '--font-inter',
     },
   ],
+  // prefetch: {
+  //   prefetchAll: true
+  // },
+  devToolbar: {
+    enabled: true,
+  },
   integrations: [
     sitemap(),
     mdx(),
@@ -73,9 +82,18 @@ export default defineConfig({
       config: './src/config.yaml',
     }),
   ],
-
+  security: { csp: true },
   image: {
     domains: ['cdn.pixabay.com', 'plus.unsplash.com'],
+    service: {
+      entrypoint: 'astro/assets/services/sharp',
+      config: {
+        jpeg: { mozjpeg: true },
+        webp: { effort: 6, alphaQuality: 80 },
+        avif: { effort: 4, chromaSubsampling: '4:2:0' },
+        png: { compressionLevel: 9 },
+      },
+    },
   },
 
   markdown: {
